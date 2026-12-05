@@ -11,7 +11,7 @@ These numbers are measured on GitHub-hosted runners. Each number has a public ru
 
 | Change in the job | Result | Run | Method |
 | --- | --- | --- | --- |
-| A database that starts in a step, not as a `services:` entry | 45 % to 51 % less job time | [47446446819](https://github.com/pitcrew-ci/bench/actions/runs/47446446819) | [Start service containers in a step](https://pitcrew-ci.dev/recipes/service-containers-in-step/) |
+| A database that starts in a step with the `pit garage` preset, compared with a default `services:` entry | 45 % to 51 % less job time | [47446446819](https://github.com/pitcrew-ci/bench/actions/runs/47446446819) | [Start service containers in a step](https://pitcrew-ci.dev/recipes/service-containers-in-step/) |
 | A restored `node_modules` folder, not `npm ci` | 37 % to 61 % less time for the restore, the install and the first project command | [47441940519](https://github.com/pitcrew-ci/bench/actions/runs/47441940519) | [Node install and node_modules cache](https://pitcrew-ci.dev/recipes/node-install/) |
 | Python line coverage with `sys.monitoring` (Python 3.12) | 62.5 % less time for the test step | [47411288599](https://github.com/pitcrew-ci/bench/actions/runs/47411288599) | [Python coverage with sys.monitoring](https://pitcrew-ci.dev/recipes/coverage-sysmon/) |
 

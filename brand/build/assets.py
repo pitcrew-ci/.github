@@ -218,7 +218,7 @@ def social_site(c):
     b += T('bsd800', 'IN ANY CI SYSTEM', 104, 82, 384, c['ink'], 0.005)
     b += T('mono500', 'MEASURED ON GITHUB-HOSTED RUNNERS', 15, 1116, 408, c['steel'], 0.08, 'end')
     b += '<path d="M84 424h1032" stroke="%s" stroke-width="2"/>' % c['ink']
-    cols = [('45–51 %', 'job time cut: database', 'started in a step'), ('37–61 %', 'total time cut:', 'node_modules restored'), ('62.5 %', 'test step cut (Python 3.12):', 'coverage with sys.monitoring')]
+    cols = [('45–51 %', 'job time cut: pit garage in a step', 'against a default services: entry'), ('37–61 %', 'total time cut:', 'node_modules restored'), ('62.5 %', 'test step cut (Python 3.12):', 'coverage with sys.monitoring')]
     for i, (n, l1, l2) in enumerate(cols):
         x = 84 + i * 352
         b += '<path fill="%s" d="%s"/>' % (c['seal'], stripe(x + 10, 482, -17, 17, 7, -60))

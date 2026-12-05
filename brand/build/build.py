@@ -5,7 +5,9 @@
   python3 brand/build/build.py --out DIR    write the files into DIR
   python3 brand/build/build.py --check      build into a temporary folder and compare with brand/
 
-Needs: Python 3, fontTools, CairoSVG for the PNG files, Pillow for --check.
+Needs: Python 3, fontTools, CairoSVG for the PNG files.
+--check compares each file byte for byte. A different CairoSVG or cairo version can write
+different PNG bytes; then build again with the versions that brand/README.md gives.
 """
 import argparse, os, sys, tempfile
 
@@ -14,10 +16,6 @@ import lib
 import assets
 
 BRAND = os.path.dirname(lib.HERE)
-# --check limits for a PNG file. Two versions of the cairo library can draw different edge pixels.
-PNG_MEAN_LIMIT = 1.0       # mean difference of a channel value, scale 0 to 255
-PNG_PIXEL_LIMIT = 0.01     # largest part of the pixels with a channel difference above 32
-
 def render_png(out, rel_png, rel_svg, w, h):
     """Draw one SVG file as a PNG file of w x h pixels with CairoSVG."""
     import cairosvg
@@ -50,22 +48,6 @@ def committed_files():
                 found.append(os.path.relpath(os.path.join(root, f), BRAND).replace(os.sep, '/'))
     return sorted(found)
 
-def png_diff(a, b):
-    """Return an error text, or None when the two PNG files agree within the limits."""
-    from PIL import Image, ImageChops
-    ia, ib = Image.open(a).convert('RGB'), Image.open(b).convert('RGB')
-    if ia.size != ib.size:
-        return 'size %dx%d, committed %dx%d' % (ia.size + ib.size)
-    diff = ImageChops.difference(ia, ib)
-    n = ia.size[0] * ia.size[1]
-    hist = diff.histogram()
-    mean = sum(v * (i % 256) for i, v in enumerate(hist)) / (3.0 * n)
-    r, g, b = diff.split()
-    far = sum(ImageChops.lighter(ImageChops.lighter(r, g), b).histogram()[33:]) / float(n)
-    if mean > PNG_MEAN_LIMIT or far > PNG_PIXEL_LIMIT:
-        return 'pixel difference: mean %.3f (limit %.1f), far pixels %.4f (limit %.2f)' % (mean, PNG_MEAN_LIMIT, far, PNG_PIXEL_LIMIT)
-    return None
-
 def check(png=True):
     errors = []
     with tempfile.TemporaryDirectory() as tmp:
@@ -81,8 +63,8 @@ def check(png=True):
             if not os.path.exists(old):
                 errors.append('%s: not in brand/' % rel)
                 continue
-            e = png_diff(os.path.join(tmp, rel), old)
-            if e: errors.append('%s: %s' % (rel, e))
+            if open(old, 'rb').read() != open(os.path.join(tmp, rel), 'rb').read():
+                errors.append('%s: bytes differ from the new build' % rel)
         made = set(svgs) | set(r[0] for r in assets.PNG_TARGETS)
         for rel in committed_files():
             if rel not in made:
@@ -92,7 +74,7 @@ def check(png=True):
         print('FAIL: %d of %d files differ. Run build.py and commit the result.' % (len(errors), len(svgs) + len(pngs)))
         return 1
     note = '' if png else ', PNG files not checked'
-    print('PASS: %d SVG files equal byte for byte, %d PNG files within the pixel limits%s' % (len(svgs), len(pngs), note))
+    print('PASS: %d SVG files and %d PNG files equal byte for byte%s' % (len(svgs), len(pngs), note))
     return 0
 
 def main():

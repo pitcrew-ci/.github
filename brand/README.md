@@ -99,10 +99,10 @@ These values are calculated from the hex values. They are not measured on a rend
 
 ## How to build
 
-The generator needs Python 3 with fontTools and CairoSVG. The check also needs Pillow.
+The generator needs Python 3 with fontTools and CairoSVG.
 
 ```sh
-python3 -m pip install fonttools cairosvg pillow
+python3 -m pip install fonttools cairosvg
 python3 brand/build/build.py              # writes the files into brand/
 python3 brand/build/build.py --out DIR    # writes the files into DIR
 python3 brand/build/build.py --check      # compares a new build with brand/
@@ -110,13 +110,13 @@ python3 brand/build/build.py --check      # compares a new build with brand/
 
 `--check` builds into a temporary folder. It fails in these conditions:
 
-- An SVG file is not equal, byte for byte, to the file in `brand/`.
-- A PNG file has a different pixel size, or its pixels differ too much from the file in `brand/`. The limits are a mean channel difference of 1.0 (scale 0 to 255) and 1 % of the pixels with a channel difference above 32.
+- An SVG file or a PNG file is not equal, byte for byte, to the file in `brand/`.
 - `brand/` has an SVG file or a PNG file that the generator does not make.
 
-The PNG compare is by pixels, because a different version of the cairo library can write different bytes.
-On one computer, two builds gave the same PNG bytes.
-`--no-png` skips the PNG files. Then the generator needs only fontTools.
+The PNG files in `brand/` come from CairoSVG 2.9.1 with cairo 1.18.4.
+Two builds with these versions gave the same PNG bytes.
+A different version can write different PNG bytes. Then `--check` fails for the PNG files, and the SVG result stays valid.
+`--no-png` skips the PNG files.
 
 `build/assets.py` holds the palette, the mark, the icons, the banner layouts and the repository descriptions.
 `build/lib.py` changes text into paths. `build/build.py` is the command.
