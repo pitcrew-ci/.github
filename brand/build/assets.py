@@ -244,7 +244,11 @@ def build_assets():
            '<rect class="t" width="64" height="64" rx="7"/><path class="n" fill-rule="evenodd" d="%s"/><path class="s" d="%s"/>') % (
            L['paper'], L['ink'], L['seal'], D['paper'], D['ink'], D['seal'], T_NUT, T_STRIPE)
     write('favicon.svg', svg(64, 64, fav))
-    write('avatar.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="500" height="500">%s</svg>\n' % tile_inner(L, 0))
+    # Avatar: the dark mark of the banners on the dark ground, centred on its bounding box
+    # (nut x 6..56, stripe tip x 62.6; y 12.3..55.7), scaled to leave a margin on all sides.
+    av = '<rect width="64" height="64" fill="%s"/><g transform="translate(%s %s) scale(0.8)">%s</g>' % (
+        D['paper'], fmt(32 - 34.3 * 0.8), fmt(32 - 34 * 0.8), mark_inner(D['ink'], D['seal']))
+    write('avatar.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="500" height="500">%s</svg>\n' % av)
     for (name, icon, part, desc) in REPOS:
         write('banners/banner-%s.svg' % name, banner_repo(name, icon, part, desc, L))
         write('banners/banner-%s-dark.svg' % name, banner_repo(name, icon, part, desc, D))

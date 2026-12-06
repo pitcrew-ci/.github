@@ -18,7 +18,7 @@ Raw URL base: `https://raw.githubusercontent.com/pitcrew-ci/.github/main/brand/`
 | `logo-mono.svg` | One-colour logo. It uses `currentColor`. |
 | `logo-mark.svg`, `logo-mark-dark.svg` | The mark without a tile, for a light ground and for a dark ground. Use it at 48 px or more. |
 | `favicon.svg` | The mark on a tile. It follows the colour scheme of the system. |
-| `avatar.svg`, `avatar.png` | The mark on a square tile, 500 x 500 px. |
+| `avatar.svg`, `avatar.png` | The dark mark (as in the banners) on the dark ground, 500 x 500 px. |
 | `icons/*.svg` | 24 icons on a 24-unit grid, 1.5-unit stroke. Use them at 24 px or more. |
 | `icons/16/*.svg` | The same 24 icons with a 2-unit stroke. Use them at 16 px. |
 | `banners/banner-<repo>.svg`, `banners/banner-<repo>-dark.svg` | README banner, 1280 x 320, for each of the 7 repositories. |
@@ -59,7 +59,7 @@ A site that uses these fonts must serve the font files itself.
 
 ## Usage rules
 
-1. Do not put the bare mark in its light colours on a dark ground. On a dark ground, use `logo-mark-dark.svg`, `logo-dark.svg`, or the tile (`favicon.svg`, `avatar.svg`).
+1. Do not put the bare mark in its light colours on a dark ground. On a dark ground, use `logo-mark-dark.svg`, `logo-dark.svg`, `avatar.svg`, or the tile (`favicon.svg`).
 2. Do not put the bare mark in its dark colours on a light ground. On a light ground, use `logo-mark.svg` or `logo.svg`.
 3. Give each `<picture>` element that shows a mark, a logo or a banner a dark source. See the example below.
 4. Use Witness Red only for a measured value, for the current item and for the stripe of the mark.
